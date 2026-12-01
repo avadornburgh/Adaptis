@@ -1,0 +1,14 @@
+# Render Blueprint: New → Blueprint → pick this repo.
+services:
+  - type: web
+    name: adaptis
+    runtime: docker
+    plan: starter          # persistent disks need a paid plan
+    healthCheckPath: /teacher
+    disk:
+      name: adaptis-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false        # set it in the dashboard (optional)
